@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Edit daily reading #{{ record.id }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Edit Daily reading #{{ record.id }}</h2>
+  <form method="post" action="{{ url_for('edit_reading', record_id=record.id) }}">
+    <div class="form-row">
+      <div class="field">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" value="{{ record.date or '' }}">
+      </div>
+      <div class="field">
+        <label for="generation_kwh">Generation (kWh)</label>
+        <input type="number" id="generation_kwh" name="generation_kwh" step="any" min="0" value="{{ record.generation_kwh }}">
+      </div>
+      <div class="field">
+        <label for="consumption_kwh">Consumption (kWh)</label>
+        <input type="number" id="consumption_kwh" name="consumption_kwh" step="any" min="0" value="{{ record.consumption_kwh }}">
+      </div>
+      <div class="field">
+        <label for="capacity_kw">System capacity (kW)</label>
+        <input type="number" id="capacity_kw" name="capacity_kw" step="any" min="0" value="{{ record.capacity_kw }}">
+      </div>
+      <div class="field">
+        <label for="notes">Notes</label>
+        <input type="text" id="notes" name="notes" value="{{ record.notes or '' }}">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="submit">Save changes</button>
+      <a class="btn secondary" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

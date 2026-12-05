@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats">
+<div class="stat"><div class="label">Days recorded</div><div class="value">{{ stats.days }}</div></div><div class="stat"><div class="label">Total generation (kWh)</div><div class="value">{{ stats.total_generation }}</div></div><div class="stat"><div class="label">Total consumption (kWh)</div><div class="value">{{ stats.total_consumption }}</div></div><div class="stat"><div class="label">Net export (kWh)</div><div class="value">{{ stats.net }}</div></div><div class="stat"><div class="label">Self-sufficiency</div><div class="value">{{ stats.self_sufficiency }}%</div></div>
+</div>
+
+
+<div class="card">
+  <h2>Generation vs consumption</h2>
+  <p class="help">Server-rendered chart (inline SVG, no external scripts).
+  Indigo bars are generation, grey bars are consumption.</p>
+  {% if chart %}
+  <svg viewBox="0 0 720 230" width="100%" role="img" aria-label="Daily generation vs consumption chart">
+    <line x1="40" y1="190" x2="700" y2="190" stroke="#cbd5e1" stroke-width="1"></line>
+    {% for day in chart %}
+    {% set x = 50 + loop.index0 * 46 %}
+    <rect x="{{ x }}" y="{{ 190 - day.gen_height }}" width="18" height="{{ day.gen_height }}" fill="#4f46e5">
+      <title>{{ day.date }}: generated {{ day.generation }} kWh</title>
+    </rect>
+    <rect x="{{ x + 20 }}" y="{{ 190 - day.con_height }}" width="18" height="{{ day.con_height }}" fill="#94a3b8">
+      <title>{{ day.date }}: consumed {{ day.consumption }} kWh</title>
+    </rect>
+    <text x="{{ x + 9 }}" y="208" font-size="10" fill="#64748b" text-anchor="middle">{{ day.date[5:] }}</text>
+    {% endfor %}
+  </svg>
+  {% else %}
+  <p class="empty">No readings yet — add the first one below.</p>
+  {% endif %}
+</div>
+
+
+<div class="card">
+  <h2>Add a daily reading</h2>
+  <form method="post" action="{{ url_for('add_reading') }}">
+    <div class="form-row">
+      <div class="field">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+      <div class="field">
+        <label for="generation_kwh">Generation (kWh)</label>
+        <input type="number" id="generation_kwh" name="generation_kwh" step="any" min="0" required>
+      </div>
+      <div class="field">
+        <label for="consumption_kwh">Consumption (kWh)</label>
+        <input type="number" id="consumption_kwh" name="consumption_kwh" step="any" min="0" required>
+      </div>
+      <div class="field">
+        <label for="capacity_kw">System capacity (kW)</label>
+        <input type="number" id="capacity_kw" name="capacity_kw" step="any" min="0" required>
+      </div>
+      <div class="field">
+        <label for="notes">Notes</label>
+        <input type="text" id="notes" name="notes">
+      </div>
+    </div>
+    <button class="btn" type="submit">Add daily reading</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Daily readings</h2>
+  {% if readings %}
+  <table>
+    <thead>
+      <tr><th>#</th><th>Date</th><th>Generation (kWh)</th><th>Consumption (kWh)</th><th>System capacity (kW)</th><th>Notes</th><th>Net (kWh)</th><th>Self-sufficiency</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for r in readings %}
+      <tr><td>{{ r.id }}</td><td>{{ r.date or '&ndash;' }}</td><td class="num">{{ r.generation_kwh }}</td><td class="num">{{ r.consumption_kwh }}</td><td class="num">{{ r.capacity_kw }}</td><td>{{ r.notes or '&ndash;' }}</td><td class="num">{{ (r.generation_kwh or 0) - (r.consumption_kwh or 0) }}</td><td class="num">{% if r.consumption_kwh %}{{ (((r.generation_kwh or 0) * 100 / r.consumption_kwh) | round(0)) }}%{% else %}—{% endif %}</td>      <td><div class="btn-row"><a class="btn small secondary" href="{{ url_for('edit_reading_form', record_id=r.id) }}">Edit</a><form class="inline" method="post" action="{{ url_for('delete_reading', record_id=r.id) }}"><button class="btn small danger" type="submit" data-confirm="Delete this daily reading?">Delete</button></form></div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No readings yet. Add the first one above.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{
+  "readings": [
+    {
+      "id": 1,
+      "date": "2026-11-21",
+      "generation_kwh": 16.2,
+      "consumption_kwh": 11.5,
+      "capacity_kw": 5.0,
+      "notes": "Partly cloudy (demo)",
+      "created": "2026-11-21"
+    },
+    {
+      "id": 2,
+      "date": "2026-11-22",
+      "generation_kwh": 19.8,
+      "consumption_kwh": 12.0,
+      "capacity_kw": 5.0,
+      "notes": "Sunny (demo)",
+      "created": "2026-11-22"
+    },
+    {
+      "id": 3,
+      "date": "2026-11-23",
+      "generation_kwh": 14.0,
+      "consumption_kwh": 13.2,
+      "capacity_kw": 5.0,
+      "notes": "Cloudy (demo)",
+      "created": "2026-11-23"
+    },
+    {
+      "id": 4,
+      "date": "2026-11-24",
+      "generation_kwh": 21.5,
+      "consumption_kwh": 11.0,
+      "capacity_kw": 5.0,
+      "notes": "Clear sky (demo)",
+      "created": "2026-11-24"
+    },
+    {
+      "id": 5,
+      "date": "2026-11-25",
+      "generation_kwh": 18.5,
+      "consumption_kwh": 12.4,
+      "capacity_kw": 5.0,
+      "notes": "Sunny (demo)",
+      "created": "2026-11-25"
+    },
+    {
+      "id": 6,
+      "date": "2026-11-26",
+      "generation_kwh": 9.5,
+      "consumption_kwh": 12.8,
+      "capacity_kw": 5.0,
+      "notes": "Rainy (demo)",
+      "created": "2026-11-26"
+    },
+    {
+      "id": 7,
+      "date": "2026-11-27",
+      "generation_kwh": 20.1,
+      "consumption_kwh": 11.9,
+      "capacity_kw": 5.0,
+      "notes": "Sunny (demo)",
+      "created": "2026-11-27"
+    }
+  ]
+}
